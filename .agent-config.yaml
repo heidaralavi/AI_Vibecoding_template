@@ -1,0 +1,44 @@
+# Agent config: machine-readable contract for agents.
+# Tells an agent what to read on start, how to run checks, and what to update on finish.
+# Keep terse; adjust per-project values when bootstrapping a real project.
+
+read_on_start:
+  - tasks/TASKS.md
+  - docs/PROJECT.md
+  - docs/REQUIREMENTS.md
+  - docs/DECISIONS.md
+  - README.md
+
+checks:
+  test: ""      # e.g. "pytest -q" — set when the project has tests
+  lint: ""      # e.g. "flake8" / "npm run lint"
+  format: ""    # e.g. "black ."
+
+update_on_finish:
+  tasks: tasks/TASKS.md
+  changelog: tasks/CHANGELOG.md
+  decisions: docs/DECISIONS.md
+  note: "Record non-trivial decisions with context, options, choice, rationale and consequences. TASKS.md is the single source of work status; do not duplicate it elsewhere."
+
+policy:
+  allow_zwnj: true
+  require_confirmation_for_destructive: true
+  require_confirmation_paths:
+    - ".env"
+    - "secrets/"
+
+paths:
+  editable:
+    - "AGENTS.md"
+    - "README.md"
+    - "docs/*.md"
+    - "prompts/*.md"
+    - "tasks/*.md"
+    - "src/**"
+    - "tests/**"
+  protected:
+    - ".git/**"
+    - "data/**"
+
+meta:
+  version: 1
