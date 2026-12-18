@@ -1,28 +1,34 @@
-# Agent config: machine-readable contract for agents.
-# Tells an agent what to read on start, how to run checks, and what to update on finish.
-# Keep terse; adjust per-project values when bootstrapping a real project.
+# قرارداد ماشین‌خوان ایجنت: چه بخواند، چه اجرا کند، چه را به‌روز کند.
+# توجه: این فایل را هیچ ابزاری خودکار اعمال نمی‌کند؛ AGENTS.md ایجنت را به آن ارجاع می‌دهد.
+# هنگام bootstrap مقادیر خالی را برای پروژهٔ واقعی پر کنید.
 
 read_on_start:
-  - tasks/TASKS.md
-  - docs/PROJECT.md
-  - docs/REQUIREMENTS.md
-  - docs/DECISIONS.md
-  - README.md
+  always:
+    - tasks/TASKS.md
+    - docs/PROJECT.md
+  when_relevant:
+    - docs/REQUIREMENTS.md
+    - docs/ARCHITECTURE.md
+    - docs/DECISIONS.md
+    - README.md
+    - instructions/CODING_STANDARDS.md   # هنگام نوشتن/تغییر کد
+    - instructions/TESTING_GUIDE.md      # هنگام نوشتن یا اجرای تست
+    - instructions/SECURITY.md           # ورودی کاربر، فایل، داده حساس، API/MCP
 
 checks:
-  test: ""      # e.g. "pytest -q" — set when the project has tests
-  lint: ""      # e.g. "flake8" / "npm run lint"
-  format: ""    # e.g. "black ."
+  test: ""      # مثال: "pytest -q" یا "npm test"
+  lint: ""      # مثال: "ruff check ." یا "npm run lint"
+  format: ""    # مثال: "ruff format --check ." یا "npm run format"
 
 update_on_finish:
   tasks: tasks/TASKS.md
   changelog: tasks/CHANGELOG.md
   decisions: docs/DECISIONS.md
-  note: "Record non-trivial decisions with context, options, choice, rationale and consequences. TASKS.md is the single source of work status; do not duplicate it elsewhere."
+  note: "TASKS.md تنها مرجع وضعیت کار است. فقط تصمیم‌های غیربدیهی را با زمینه، گزینه‌ها، تصمیم، دلیل و پیامد ثبت کنید."
 
 policy:
-  allow_zwnj: true
   require_confirmation_for_destructive: true
+  allow_git_commit: false          # فقط با درخواست صریح کاربر
   require_confirmation_paths:
     - ".env"
     - "secrets/"
@@ -30,15 +36,20 @@ policy:
 paths:
   editable:
     - "AGENTS.md"
+    - "CLAUDE.md"
     - "README.md"
+    - ".agent-config.yaml"   # فقط برای پر کردن checks هنگام bootstrap
     - "docs/*.md"
     - "prompts/*.md"
+    - "instructions/*.md"
     - "tasks/*.md"
     - "src/**"
     - "tests/**"
+    - "output/**"
+    - "data/processed/**"
   protected:
     - ".git/**"
-    - "data/**"
+    - "data/raw/**"          # ورودی‌های اصلی؛ فقط خواندنی
 
 meta:
-  version: 1
+  version: 2
